@@ -215,23 +215,13 @@ The reply is the AI Agent's text output: a written report following the sections
 
 ## Configuration Options
 
-### Analysis Parameters
-- Timeframe selection (1m, 5m, 15m, 1h, 1d)
-- Technical indicator sensitivity
-- News lookback period (1-30 days)
-- Confidence threshold settings
+The workflow has no separate settings for timeframes, indicator thresholds, stop-loss sizes or position sizing. Everything below is set directly on a node:
 
-### Risk Management
-- Default stop-loss percentages
-- Position sizing algorithms
-- Risk/reward ratio requirements
-- Maximum position concentration
-
-### Output Customization
-- Report format preferences
-- Chart inclusion options
-- Disclaimer customization
-- Language and tone settings
+- **Analysis steps, timeframes, indicators and report sections**: the system message of the **AI Agent** node. The 1m/5m/15m/daily timeframes, RSI 70/30 thresholds, 9/21/50/200 EMAs and the risk disclaimer text are all written there, so change them by editing that prompt.
+- **News search**: the body parameters of the **Tavily** node. The export sends `days: 7` and `search_depth: advanced`, and the search query is filled in by the agent.
+- **Model**: the **OpenRouter Chat Model** node, set to `openai/gpt-4o-mini`.
+- **Conversation memory**: the **Simple Memory** node, left at n8n's default settings.
+- **Price data and charts**: whatever workflow you point the **StockTool** node at (`YOUR_WORKFLOW_ID`).
 
 ## Contributing
 
